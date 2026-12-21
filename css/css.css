@@ -150,7 +150,7 @@ body.home {
 
     background:
         linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
-        url("../img/Bus3EixosFrenteGaragemOlinda.png");
+        url("../img/Rodotur1987.png");
 
     background-size: cover;
     background-position: center;
@@ -992,11 +992,26 @@ img {
     }
 
     /* ================= CELULARES ================= */
-
+}
 
     @media (max-width:814px) {
 
         /* ================= HOME CELULAR ================= */
+
+        /*  Responsividade da imagem de backgound*/
+
+       
+
+            body.home {
+                background:
+                    linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+                    url("../img/Rodotur1987-400px.webp");
+
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: local;
+            }
 
         .cards-home {
             grid-template-columns: repeat(2, 1fr);
@@ -1069,8 +1084,6 @@ img {
             width: 55px;
         }
     }
-}
-
 
 
 
@@ -1079,6 +1092,22 @@ img {
 
 @media (max-width:400px) {
 
+   
+   /*  Responsividade da imagem de backgound*/
+   
+       body.home {
+        background:
+            linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+            url("../img/Rodotur1987-300px.webp");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: local;
+    }
+
+   
+   
     /* ================= HEADER ================= */
 
     .cabecalho {
@@ -1182,7 +1211,6 @@ img {
         padding: 0 20px 15px;
     }
 
-    /* ================= RODAPÉ ================= */
 
     /* ================= RODAPÉ ================= */
 
