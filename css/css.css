@@ -67,60 +67,56 @@ body {
 
 /* ================= MENU DROPDOWN ================= */
 
-.dropdown{
-    position:relative;
+.dropdown {
+    position: relative;
 }
 
-.submenu{
+.submenu {
 
-    position:absolute;
+    position: absolute;
 
-    top:100%;
-    left:0;
+    top: 100%;
+    left: 0;
 
-    min-width:260px;
+    min-width: 260px;
 
-    background:#057d92;
+    background: #057d92;
 
-    display:none;
+    display: none;
 
-    list-style:none;
+    list-style: none;
 
-    padding:0;
+    padding: 0;
 
-    box-shadow:0 8px 20px rgba(0,0,0,.2);
-
-}
-
-.submenu li{
-
-    width:100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
 
 }
 
-.submenu a{
+.submenu li {
 
-    display:block;
-
-    padding:15px 20px;
-
-    color:#fff;
-
-    text-decoration:none;
-
-    font-weight:bold;
+    width: 100%;
 
 }
 
-.submenu a:hover{
+.submenu a {
 
-    background:#04697b;
+    display: block;
+    padding: 15px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
 
 }
 
-.dropdown:hover .submenu{
+.submenu a:hover {
 
-    display:block;
+    background: #04697b;
+
+}
+
+.dropdown:hover .submenu {
+
+    display: block;
 
 }
 
@@ -150,70 +146,70 @@ body {
 
 /* ================= HOME Imagem de fundo ================= */
 
-body.home{
+body.home {
 
     background:
-        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+        linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
         url("../img/Bus3EixosFrenteGaragemOlinda.png");
 
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    background-attachment:local;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: local;
 
 }
 
 /* ================= RODOFÁCIL ================= */
 
-.rodofacil-conteudo{
-    display:flex;
-    gap:40px;
-    align-items:flex-start;
+.rodofacil-conteudo {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
 }
 
-.rodofacil-esquerda{
-    width:38%;
-    display:flex;
-    flex-direction:column;
-    gap:25px;
+.rodofacil-esquerda {
+    width: 38%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
 }
 
-.rodofacil-imagem{
-    margin:0;
+.rodofacil-imagem {
+    margin: 0;
 }
 
-.rodofacil-imagem img{
-    width:100%;
-    display:block;
-    border-radius:15px;
-    box-shadow:0 8px 20px rgba(0,0,0,.15);
+.rodofacil-imagem img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
 }
 
-.cards-rodofacil{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
+.cards-rodofacil {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.rodofacil-texto{
-    flex:1;
+.rodofacil-texto {
+    flex: 1;
 }
 
-.rodofacil-texto article{
-    text-align:justify;
+.rodofacil-texto article {
+    text-align: justify;
 }
 
-.rodofacil-texto p{
-    margin-bottom:18px;
-    line-height:1.8;
+.rodofacil-texto p {
+    margin-bottom: 18px;
+    line-height: 1.8;
 }
 
-.rodofacil-texto ul{
-    margin:15px 0 20px 20px;
+.rodofacil-texto ul {
+    margin: 15px 0 20px 20px;
 }
 
-.rodofacil-texto li{
-    margin-bottom:10px;
+.rodofacil-texto li {
+    margin-bottom: 10px;
 }
 
 /* ================= SOBRE ================= */
@@ -373,50 +369,50 @@ fieldset a:hover {
 
 /* ================= PÁGINAS INSTITUCIONAIS ================= */
 
-.pagina-institucional{
+.pagina-institucional {
 
-    background:#fff;
-    border-radius:16px;
-    padding:40px;
-    margin:40px auto;
-    box-shadow:0 8px 25px rgba(0,0,0,.12);
-
-}
-
-.pagina-institucional h3{
-
-    color:#0d4d92;
-    font-size:28px;
-    margin:30px 0 15px;
-    padding-left:12px;
-    border-left:5px solid #057d92;
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    margin: 40px auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
 
 }
 
-.pagina-institucional h3:first-child{
+.pagina-institucional h3 {
 
-    margin-top:0;
-
-}
-
-.pagina-institucional p{
-
-    text-align:justify;
-    line-height:1.8;
-    font-size:17px;
-    margin-bottom:18px;
+    color: #0d4d92;
+    font-size: 28px;
+    margin: 30px 0 15px;
+    padding-left: 12px;
+    border-left: 5px solid #057d92;
 
 }
 
-.pagina-institucional ul{
+.pagina-institucional h3:first-child {
 
-    margin:15px 0 25px 25px;
+    margin-top: 0;
 
 }
 
-.pagina-institucional li{
+.pagina-institucional p {
 
-    margin-bottom:10px;
+    text-align: justify;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 18px;
+
+}
+
+.pagina-institucional ul {
+
+    margin: 15px 0 25px 25px;
+
+}
+
+.pagina-institucional li {
+
+    margin-bottom: 10px;
 
 }
 
@@ -515,222 +511,222 @@ img {
 
 /* ================= TABELA DE HORÁRIOS ================= */
 
-.tabela-horarios{
-    width:100%;
-    max-width:700px;
-    margin:25px auto 0;
-    border-collapse:collapse;
-    background:#fff;
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
+.tabela-horarios {
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto 0;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
 }
 
-.tabela-horarios thead{
-    background:#057d92;
+.tabela-horarios thead {
+    background: #057d92;
 }
 
-.tabela-horarios th{
-    color:#fff;
-    padding:15px;
-    font-size:20px;
-    text-align:center;
+.tabela-horarios th {
+    color: #fff;
+    padding: 15px;
+    font-size: 20px;
+    text-align: center;
 }
 
-.tabela-horarios td{
-    padding:12px;
-    text-align:center;
-    font-size:18px;
-    border-bottom:1px solid #ececec;
+.tabela-horarios td {
+    padding: 12px;
+    text-align: center;
+    font-size: 18px;
+    border-bottom: 1px solid #ececec;
 }
 
-.tabela-horarios tbody tr:nth-child(even){
-    background:#f5f8fa;
+.tabela-horarios tbody tr:nth-child(even) {
+    background: #f5f8fa;
 }
 
-.tabela-horarios tbody tr:hover{
-    background:#e8f5f8;
-}
-
-/* ================= CONTATO ================= */
-
-.contato-grid{
-
-    display:flex;
-    gap:35px;
-    align-items:flex-start;
-
-}
-
-.contato-cards{
-
-    flex:1;
-
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-
-}
-
-.contato-formulario{
-
-    flex:1.7;
-
-}
-
-.contato-formulario fieldset{
-
-    height:100%;
-
-}
-
-.linha-formulario{
-
-    display:flex;
-    gap:20px;
-    margin-bottom:20px;
-
-}
-
-.campo{
-
-    flex:1;
-    display:flex;
-    flex-direction:column;
-
-}
-
-.campo label{
-
-    font-weight:bold;
-    margin-bottom:8px;
-
-}
-
-.campo input,
-.campo textarea{
-
-    padding:12px;
-    border:1px solid #d9d9d9;
-    border-radius:8px;
-    font-size:16px;
-    font-family:inherit;
-
-}
-
-.campo textarea{
-
-    resize:vertical;
-
-}
-
-.contato-formulario button{
-
-    margin-top:20px;
-    background:#0078a8;
-    color:#fff;
-    border:none;
-    padding:14px 30px;
-    border-radius:8px;
-    font-size:16px;
-    cursor:pointer;
-
-}
-
-.contato-formulario button:hover{
-
-    background:#005f87;
-
+.tabela-horarios tbody tr:hover {
+    background: #e8f5f8;
 }
 
 /* ================= CONTATO ================= */
 
-.contato-grid{
+.contato-grid {
 
-    display:flex;
-    gap:35px;
-    align-items:flex-start;
-
-}
-
-.contato-cards{
-
-    flex:1;
-
-    display:flex;
-    flex-direction:column;
-    gap:20px;
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
 
 }
 
-.contato-formulario{
+.contato-cards {
 
-    flex:1.7;
+    flex: 1;
 
-}
-
-.contato-formulario fieldset{
-
-    height:100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 
 }
 
-.linha-formulario{
+.contato-formulario {
 
-    display:flex;
-    gap:20px;
-    margin-bottom:20px;
+    flex: 1.7;
 
 }
 
-.campo{
+.contato-formulario fieldset {
 
-    flex:1;
-    display:flex;
-    flex-direction:column;
+    height: 100%;
 
 }
 
-.campo label{
+.linha-formulario {
 
-    font-weight:bold;
-    margin-bottom:8px;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+
+}
+
+.campo {
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.campo label {
+
+    font-weight: bold;
+    margin-bottom: 8px;
 
 }
 
 .campo input,
-.campo textarea{
+.campo textarea {
 
-    padding:12px;
-    border:1px solid #d9d9d9;
-    border-radius:8px;
-    font-size:16px;
-    font-family:inherit;
-
-}
-
-.campo textarea{
-
-    resize:vertical;
+    padding: 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
 
 }
 
-.contato-formulario button{
+.campo textarea {
 
-    margin-top:20px;
-    background:#0078a8;
-    color:#fff;
-    border:none;
-    padding:14px 30px;
-    border-radius:8px;
-    font-size:16px;
-    cursor:pointer;
+    resize: vertical;
 
 }
 
-.contato-formulario button:hover{
+.contato-formulario button {
 
-    background:#005f87;
+    margin-top: 20px;
+    background: #0078a8;
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+.contato-formulario button:hover {
+
+    background: #005f87;
+
+}
+
+/* ================= CONTATO ================= */
+
+.contato-grid {
+
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+
+}
+
+.contato-cards {
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.contato-formulario {
+
+    flex: 1.7;
+
+}
+
+.contato-formulario fieldset {
+
+    height: 100%;
+
+}
+
+.linha-formulario {
+
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+
+}
+
+.campo {
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.campo label {
+
+    font-weight: bold;
+    margin-bottom: 8px;
+
+}
+
+.campo input,
+.campo textarea {
+
+    padding: 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+
+}
+
+.campo textarea {
+
+    resize: vertical;
+
+}
+
+.contato-formulario button {
+
+    margin-top: 20px;
+    background: #0078a8;
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+.contato-formulario button:hover {
+
+    background: #005f87;
 
 }
 
@@ -793,43 +789,43 @@ img {
 
 /* ================= MAPA Rodapé ================= */
 
-.mapa-google iframe{
-    width:90%;
-    border:0;
-    border-radius:12px;
+.mapa-google iframe {
+    width: 90%;
+    border: 0;
+    border-radius: 12px;
 }
 
 
 /* ================= COPYRIGHT ================= */
 
-.copyright{
-    background:#111;
-    color:#fff;
+.copyright {
+    background: #111;
+    color: #fff;
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-    padding:18px 60px;
+    padding: 18px 60px;
 }
 
-.copyright p{
-    margin:0;
+.copyright p {
+    margin: 0;
 }
 
-.copyright-links{
-    display:flex;
-    gap:15px;
-    align-items:center;
+.copyright-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
 }
 
-.copyright-links a{
-    color:#fff;
-    text-decoration:none;
+.copyright-links a {
+    color: #fff;
+    text-decoration: none;
 }
 
-.copyright-links a:hover{
-    text-decoration:underline;
+.copyright-links a:hover {
+    text-decoration: underline;
 }
 
 /* ================= RESPONSIVO ================= */
@@ -1072,5 +1068,177 @@ img {
         .card-topo img {
             width: 55px;
         }
+    }
+}
+
+
+
+
+/* ================= CELULARES PEQUENOS ================= */
+/* Feito para os menores celulares da atualidade */
+
+@media (max-width:400px) {
+
+    /* ================= HEADER ================= */
+
+    .cabecalho {
+        padding: 8px;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .lista-menu {
+        gap: 6px;
+    }
+
+    .lista-menu li {
+        width: 45%;
+    }
+
+    .lista-menu a {
+        font-size: 14px;
+        padding: 9px 5px;
+    }
+
+    /* ================= HOME ================= */
+
+    .cards-home {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .cards-home fieldset {
+        padding: 12px;
+    }
+
+    .cards-home h2 {
+        font-size: 18px;
+    }
+
+    .cards-home p {
+        font-size: 14px;
+    }
+
+    /* ================= RODOFÁCIL ================= */
+
+    .rodofacil-imagem img {
+        max-width: 260px;
+    }
+
+    .rodofacil-texto p {
+        font-size: 15px;
+    }
+
+    .cards-rodofacil {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* ================= CARDS GERAIS ================= */
+
+    fieldset {
+        padding: 12px;
+    }
+
+    .card-topo {
+        gap: 8px;
+    }
+
+    .card-topo h2 {
+        font-size: 17px;
+    }
+
+    .card-topo img {
+        width: 45px;
+    }
+
+    /* ================= SOBRE E POLÍTICAS ================= */
+
+    main.sobre,
+    .pagina-institucional {
+        padding: 18px;
+    }
+
+    main.sobre h3,
+    .pagina-institucional h3 {
+        font-size: 20px;
+    }
+
+    main.sobre p,
+    .pagina-institucional p {
+        font-size: 14px;
+    }
+
+    /* ================= LINHAS ================= */
+
+    .card-linha summary {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .card-linha ul {
+        padding: 0 20px 15px;
+    }
+
+    /* ================= RODAPÉ ================= */
+
+    /* ================= RODAPÉ ================= */
+
+    .rodape-conteudo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px 15px;
+        gap: 18px;
+    }
+
+    .rodape article {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rodape h3 {
+        font-size: 16px;
+    }
+
+    .rodape p,
+    .rodape li,
+    .rodape a {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .rodape-links ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .rodape-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rodape-info img {
+        width: 75px;
+        margin: 10px auto;
+    }
+
+    .rodape .mapa {
+        width: 100%;
+        max-width: 300px;
+        margin: 10px auto;
+    }
+
+    .rodape .mapa iframe {
+        width: 100%;
+    }
+
+    .copyright {
+        padding: 12px;
+        font-size: 12px;
     }
 }
