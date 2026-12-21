@@ -10,7 +10,16 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f5f5f5;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+        url("../img/rodotur_1987_814px.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
     color: #333;
     line-height: 1.6;
 }
@@ -146,17 +155,20 @@ body {
 
 /* ================= HOME Imagem de fundo ================= */
 
-body.home {
+body {
+    font-family: Arial, Helvetica, sans-serif;
 
     background:
         linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
-        url("../img/Rodotur1987.png");
+        url("../img/rodotur_1987_814px.webp");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: local;
+    background-attachment: fixed;
 
+    color: #333;
+    line-height: 1.6;
 }
 
 /* ================= RODOFÁCIL ================= */
