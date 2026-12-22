@@ -1,0 +1,502 @@
+[
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Arataca",
+    "Valor": 8.0
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 10.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 9.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Goiana",
+    "Valor": 12.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Igarassu",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Pasmado",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Paulista",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Abreu e Lima",
+    "Seção de Destino": "Recife",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 8.0
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Arataca",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Goiana",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Igarassu",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Pasmado",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Paulista",
+    "Valor": 9.5
+  },
+  {
+    "Seção de Origem": "Arataca",
+    "Seção de Destino": "Recife",
+    "Valor": 15.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 10.5
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Arataca",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 9.5
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Goiana",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Igarassu",
+    "Valor": 9.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Pasmado",
+    "Valor": 6.5
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Paulista",
+    "Valor": 12.0
+  },
+  {
+    "Seção de Origem": "Cajueiro",
+    "Seção de Destino": "Recife",
+    "Valor": 18.0
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Arataca",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 9.5
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 9.0
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Goiana",
+    "Valor": 12.0
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Igarassu",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Pasmado",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Paulista",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Cruz Rebolças",
+    "Seção de Destino": "Recife",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 9.5
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Arataca",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 9.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Goiana",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Igarassu",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Pasmado",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Paulista",
+    "Valor": 11.0
+  },
+  {
+    "Seção de Origem": "Ent P Pedras",
+    "Seção de Destino": "Recife",
+    "Valor": 17.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 12.5
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Arataca",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 12.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Goiana",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Igarassu",
+    "Valor": 11.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Pasmado",
+    "Valor": 9.0
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Paulista",
+    "Valor": 15.5
+  },
+  {
+    "Seção de Origem": "Goiana",
+    "Seção de Destino": "Recife",
+    "Valor": 20.0
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Arataca",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 9.0
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Goiana",
+    "Valor": 11.0
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Igarassu",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Pasmado",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Paulista",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Igarassu",
+    "Seção de Destino": "Recife",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Arataca",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 6.5
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Goiana",
+    "Valor": 9.0
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Igarassu",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Pasmado",
+    "Valor": 5.0
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Paulista",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Pasmado",
+    "Seção de Destino": "Recife",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Arataca",
+    "Valor": 9.5
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 12.0
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 11.0
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Goiana",
+    "Valor": 15.5
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Igarassu",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Pasmado",
+    "Valor": 7.0
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Paulista",
+    "Valor": 5.5
+  },
+  {
+    "Seção de Origem": "Paulista",
+    "Seção de Destino": "Recife",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Abreu e Lima",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Arataca",
+    "Valor": 15.0
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Cajueiro",
+    "Valor": 18.0
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Cruz Rebolças",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Ent P Pedras",
+    "Valor": 17.0
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Goiana",
+    "Valor": 20.0
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Igarassu",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Pasmado",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Paulista",
+    "Valor": 11.5
+  },
+  {
+    "Seção de Origem": "Recife",
+    "Seção de Destino": "Recife",
+    "Valor": 7.0
+  }
+]
