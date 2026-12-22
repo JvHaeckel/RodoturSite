@@ -742,6 +742,37 @@ img {
 
 }
 
+/* ================= PONTOS DE VENDA ================= */
+
+.pontos-venda {
+    display: block;
+    width: 100%;
+    margin: 45px auto 30px;
+}
+
+.titulo-pontos-venda {
+    width: fit-content;
+    min-width: 280px;
+    margin: 0 auto 30px;
+    padding: 14px 35px;
+    text-align: center;
+
+    background: rgba(0, 35, 65, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+}
+
+.titulo-pontos-venda h2 {
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
 /* ================= RODAPÉ ================= */
 
 .rodape {
