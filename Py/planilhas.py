@@ -1,330 +1,347 @@
-
 """
-Lê o relatório de tarifas exportado pelo sistema e gera um arquivo JSON
-contendo somente três informações:
+Lê todos os relatórios Excel existentes na pasta Py e gera um único JSON
+consolidado, agrupando as tarifas pelo número da linha.
+
+Cada tarifa no JSON contém somente:
 - Seção de Origem
 - Seção de Destino
 - Valor
 
-O objetivo é preparar os dados para que o JavaScript do site da Rodotur
-consiga ler e montar automaticamente as tabelas de tarifas.
+O número da linha fica como agrupador do JSON, por exemplo:
+{
+  "200": [
+    {
+      "Seção de Origem": "Recife",
+      "Seção de Destino": "Goiana",
+      "Valor": 20.0
+    }
+  ]
+}
+
+Como usar:
+    py planilhas.py
+
+Dependência:
+    py -m pip install openpyxl
 """
 
-# Importa a biblioteca argparse.
-# Ela permite receber informações pelo terminal, como o nome do Excel.
-import argparse
-
-# Importa a biblioteca json.
-# Será utilizada para transformar os dados Python em um arquivo JSON.
+# argparse não é necessário nesta versão, pois o script processa
+# automaticamente todos os arquivos Excel da pasta Py.
 import json
 
-# Importa a biblioteca re (expressões regulares).
-# OBSERVAÇÃO: não está sendo utilizada atualmente no código.
+# re será usado para extrair o número da linha do texto
+# "Linha: 200 - Recife X Goiana" existente no relatório.
 import re
 
-# Importa a biblioteca sys.
-# Será utilizada para exibir erros no terminal e encerrar o programa.
+# sys permite encerrar o programa com código de erro.
 import sys
 
-# Decimal permite trabalhar com números decimais com maior precisão.
-# InvalidOperation permite identificar erros na conversão de valores.
+# Decimal converte valores monetários com segurança.
+# InvalidOperation identifica textos que não representam números.
 from decimal import Decimal, InvalidOperation
 
-# Path facilita trabalhar com caminhos e nomes de arquivos.
-# Permite verificar se o Excel existe e definir onde salvar o JSON.
+# Path facilita localizar as pastas e os arquivos do projeto.
 from pathlib import Path
 
-# Importa a função load_workbook da biblioteca openpyxl.
-# Ela permite abrir e ler arquivos Excel (.xlsx e .xlsm).
+# load_workbook abre e lê arquivos Excel.
 from openpyxl import load_workbook
 
 
 # ============================================================
-# 1. NORMALIZAÇÃO DOS TEXTOS
+# 1. DEFINIÇÃO DAS PASTAS DO PROJETO
+# ============================================================
+
+# __file__ representa o caminho deste próprio script.
+# resolve() transforma esse caminho em um caminho absoluto.
+# parent retorna a pasta onde planilhas.py está salvo.
+PASTA_SCRIPT = Path(__file__).resolve().parent
+
+# A pasta do projeto é a pasta acima de Py.
+# Exemplo: Rodotur Site/
+PASTA_PROJETO = PASTA_SCRIPT.parent
+
+# Os relatórios Excel serão procurados dentro da pasta Py.
+PASTA_RELATORIOS = PASTA_SCRIPT
+
+# O JSON final será salvo na pasta dados, na raiz do site.
+# Exemplo: Rodotur Site/dados/tarifas.json
+PASTA_DADOS = PASTA_PROJETO / "dados"
+
+# Define o caminho completo do arquivo JSON de saída.
+ARQUIVO_JSON = PASTA_DADOS / "tarifas.json"
+
+
+# ============================================================
+# 2. NORMALIZAÇÃO DOS TEXTOS
 # ============================================================
 
 def normalizar_texto(valor):
+    """Remove espaços desnecessários e transforma o conteúdo em texto."""
 
-    # Verifica se a célula do Excel está vazia.
+    # Células vazias do Excel podem ser retornadas como None.
     if valor is None:
-
-        # Se estiver vazia, retorna um texto vazio.
         return ""
 
-    # Converte o conteúdo para texto com str().
-    # strip() remove espaços no início e no final.
-    # split() separa o texto pelos espaços, inclusive espaços repetidos.
-    # join() reúne novamente as partes usando apenas um espaço.
-    #
-    # Exemplo:
-    # "  Goiana    x    Recife  " vira "Goiana x Recife".
+    # Converte para texto, remove espaços das extremidades
+    # e reduz vários espaços internos para apenas um.
     return " ".join(str(valor).strip().split())
 
 
 # ============================================================
-# 2. LOCALIZAÇÃO DO CABEÇALHO DO EXCEL
+# 3. IDENTIFICAÇÃO DO NÚMERO DA LINHA NO RELATÓRIO
+# ============================================================
+
+def identificar_linha(ws):
+    """Procura no conteúdo da planilha algo como 'Linha: 200'."""
+
+    # Expressão regular que procura a palavra Linha,
+    # seguida de dois-pontos e um número.
+    # IGNORECASE permite reconhecer também 'LINHA' ou 'linha'.
+    padrao = re.compile(r"\blinha\s*:\s*(\d+)\b", re.IGNORECASE)
+
+    # Percorre as primeiras 20 linhas, onde normalmente
+    # ficam o título e a identificação da linha do relatório.
+    for linha in ws.iter_rows(
+        min_row=1,
+        max_row=20,
+        values_only=True
+    ):
+
+        # Percorre cada célula da linha.
+        for celula in linha:
+
+            # Normaliza o conteúdo para facilitar a busca.
+            texto = normalizar_texto(celula)
+
+            # Ignora células vazias.
+            if not texto:
+                continue
+
+            # Procura o padrão "Linha: número" no texto.
+            correspondencia = padrao.search(texto)
+
+            # Se encontrou, retorna somente o número da linha.
+            if correspondencia:
+                return correspondencia.group(1)
+
+    # Se não encontrar a identificação, retorna None.
+    return None
+
+
+# ============================================================
+# 4. LOCALIZAÇÃO DO CABEÇALHO DAS TARIFAS
 # ============================================================
 
 def localizar_cabecalho(ws):
+    """Localiza as colunas de origem, destino e valor."""
 
-    # Percorre todas as linhas da planilha.
-    # iter_rows() lê as linhas.
-    # values_only=True retorna somente os valores das células.
-    # enumerate() adiciona um contador para identificar a linha.
-    # start=1 faz a contagem começar na linha 1 do Excel.
+    # Percorre todas as linhas até encontrar o cabeçalho.
     for numero_linha, linha in enumerate(
-        ws.iter_rows(values_only=True), start=1
+        ws.iter_rows(values_only=True),
+        start=1
     ):
 
-        # Normaliza os valores de cada célula.
-        # casefold() converte o texto para minúsculas,
-        # facilitando a comparação sem diferenciar maiúsculas.
+        # Normaliza todos os títulos e converte para minúsculas.
         valores = [
-            normalizar_texto(v).casefold()
-            for v in linha
+            normalizar_texto(celula).casefold()
+            for celula in linha
         ]
 
-        # Verifica se a linha possui os títulos "Valor" e "Tarifa".
-        # Isso ajuda a identificar a linha do cabeçalho do relatório.
-        if "valor" in valores and "tarifa" in valores:
+        # Confirma que a linha contém os títulos esperados.
+        if (
+            "seção de origem" in valores
+            and "seção de destino" in valores
+            and "valor" in valores
+        ):
 
-            # Tenta localizar as colunas necessárias.
-            try:
+            # O relatório utiliza cabeçalhos mesclados.
+            # Por isso, o nome da seção fica na coluna seguinte
+            # ao título "Seção de Origem" ou "Seção de Destino".
+            origem_idx = valores.index("seção de origem") + 1
+            destino_idx = valores.index("seção de destino") + 1
 
-                # Localiza "Seção de Origem".
-                # O +1 indica que a informação da origem está
-                # na coluna seguinte ao título mesclado.
-                origem_idx = valores.index("seção de origem") + 1
+            # A coluna Valor não é mesclada com a coluna de dados.
+            valor_idx = valores.index("valor")
 
-                # Localiza "Seção de Destino".
-                # O +1 indica a coluna seguinte ao título mesclado.
-                destino_idx = valores.index("seção de destino") + 1
+            # Retorna a linha do cabeçalho e os índices das colunas.
+            return (
+                numero_linha,
+                origem_idx,
+                destino_idx,
+                valor_idx
+            )
 
-                # Localiza diretamente a coluna "Valor".
-                valor_idx = valores.index("valor")
-
-                # Retorna:
-                # 1. Número da linha do cabeçalho.
-                # 2. Índice da coluna de origem.
-                # 3. Índice da coluna de destino.
-                # 4. Índice da coluna de valor.
-                #
-                # Os índices começam em zero, diferentemente
-                # da numeração das linhas do Excel.
-                return numero_linha, origem_idx, destino_idx, valor_idx
-
-            # Se algum título não for encontrado, continua
-            # procurando em outras linhas da planilha.
-            except ValueError:
-                continue
-
-    # Se terminar de percorrer a planilha sem encontrar
-    # os cabeçalhos necessários, gera um erro.
+    # Informa que o formato da planilha não foi reconhecido.
     raise ValueError(
-        "Não encontrei os cabeçalhos 'Seção de Origem', "
-        "'Seção de Destino' e 'Valor' na planilha."
+        "Cabeçalho não encontrado. Verifique as colunas "
+        "'Seção de Origem', 'Seção de Destino' e 'Valor'."
     )
 
 
 # ============================================================
-# 3. CONVERSÃO DOS VALORES DAS TARIFAS
+# 5. CONVERSÃO DO VALOR DA TARIFA
 # ============================================================
 
 def converter_valor(valor):
+    """Converte valores do Excel ou textos brasileiros para número."""
 
-    # Verifica se o valor está vazio.
+    # Rejeita células vazias.
     if valor is None or str(valor).strip() == "":
+        raise ValueError("Valor vazio")
 
-        # Se estiver vazio, informa que o valor é inválido.
-        raise ValueError("valor vazio")
-
-    # Verifica se o Excel já entregou um número.
-    # Nesse caso, não precisamos interpretar texto.
+    # Se o Excel já fornecer um número, converte diretamente.
     if isinstance(valor, (int, float, Decimal)):
-
-        # Converte o número para float.
         return float(valor)
 
-    # Converte o conteúdo para texto.
-    # strip() remove espaços externos.
-    # replace() remove o símbolo R$ e espaços internos.
-    #
-    # Exemplo:
-    # "R$ 1.234,56" vira "1.234,56".
+    # Transforma o conteúdo em texto e remove símbolo monetário
+    # e espaços desnecessários.
     texto = str(valor).strip().replace("R$", "").replace(" ", "")
 
-    # Verifica se existe vírgula no valor.
-    # Se existir, considera o formato brasileiro.
+    # Se houver vírgula, considera o padrão brasileiro:
+    # 1.234,56 passa a ser 1234.56.
     if "," in texto:
-
-        # Remove pontos de milhar e troca a vírgula decimal por ponto.
-        #
-        # Exemplo:
-        # "1.234,56" vira "1234.56".
         texto = texto.replace(".", "").replace(",", ".")
 
     # Tenta converter o texto para Decimal.
     try:
         numero = Decimal(texto)
 
-    # Se a conversão falhar, captura o erro.
-    except InvalidOperation as exc:
+    # Se não for um número válido, informa o erro.
+    except InvalidOperation as erro:
+        raise ValueError(f"Valor inválido: {valor!r}") from erro
 
-        # Informa qual valor não pôde ser convertido.
-        raise ValueError(f"valor inválido: {valor!r}") from exc
-
-    # Retorna o número convertido para float.
+    # Retorna o valor numérico.
     return float(numero)
 
 
 # ============================================================
-# 4. LEITURA E TRATAMENTO DA PLANILHA
+# 6. PROCESSAMENTO DE UM RELATÓRIO EXCEL
 # ============================================================
 
-def processar_planilha(arquivo):
+def processar_relatorio(arquivo_excel):
+    """Lê um relatório e retorna a linha e suas tarifas."""
 
-    # Abre o arquivo Excel.
-    #
-    # data_only=True:
-    # Se uma célula possuir fórmula, tenta retornar o resultado
-    # calculado e armazenado pelo Excel.
-    #
-    # read_only=True:
-    # Otimiza a leitura de arquivos grandes, evitando carregar
-    # toda a estrutura editável da planilha na memória.
+    # Abre o Excel em modo somente leitura.
+    # data_only=True lê resultados armazenados de fórmulas.
+    # read_only=True reduz o consumo de memória.
     workbook = load_workbook(
-        arquivo,
+        arquivo_excel,
         data_only=True,
         read_only=True
     )
 
-    # Cria um dicionário vazio para armazenar as tarifas.
-    #
-    # A chave será a combinação de origem e destino.
-    # Isso permite identificar trechos duplicados.
-    registros_por_trecho = {}
+    # Dicionário que guardará as tarifas sem duplicidade.
+    tarifas_por_trecho = {}
 
-    # Contador de linhas válidas que chegaram à etapa de conversão.
-    total_linhas = 0
+    # Contadores para apresentar o resultado do processamento.
+    linhas_analisadas = 0
+    linhas_descartadas = 0
 
-    # Contador de registros que apresentaram valor inválido.
-    descartadas = 0
+    # Armazena a identificação da linha encontrada no relatório.
+    numero_linha = None
 
-    # Percorre todas as abas existentes no arquivo Excel.
+    # Percorre as abas do Excel.
     for ws in workbook.worksheets:
 
-        # Tenta localizar os cabeçalhos na aba atual.
-        try:
-            linha_cabecalho, origem_idx, destino_idx, valor_idx = (
-                localizar_cabecalho(ws)
-            )
+        # Tenta identificar a linha pelo texto do relatório.
+        if numero_linha is None:
+            numero_linha = identificar_linha(ws)
 
-        # Se a aba não possuir os cabeçalhos esperados,
-        # ignora essa aba e passa para a próxima.
+        # Tenta localizar os cabeçalhos necessários.
+        try:
+            (
+                linha_cabecalho,
+                origem_idx,
+                destino_idx,
+                valor_idx
+            ) = localizar_cabecalho(ws)
+
+        # Se a aba não possuir o cabeçalho, passa para a próxima.
         except ValueError:
             continue
 
-        # Percorre as linhas abaixo do cabeçalho.
-        # min_row começa a leitura na linha seguinte ao cabeçalho.
-        # values_only retorna apenas os valores das células.
+        # Lê os registros que aparecem abaixo do cabeçalho.
         for linha in ws.iter_rows(
             min_row=linha_cabecalho + 1,
             values_only=True
         ):
 
-            # Obtém a origem usando o índice identificado anteriormente.
-            #
-            # A condição evita acessar uma posição inexistente.
-            # Se não houver coluna, retorna None e normalizar_texto
-            # transforma isso em texto vazio.
+            # Obtém a seção de origem.
             origem = normalizar_texto(
                 linha[origem_idx]
                 if origem_idx < len(linha)
                 else None
             )
 
-            # Obtém e normaliza a seção de destino.
+            # Obtém a seção de destino.
             destino = normalizar_texto(
                 linha[destino_idx]
                 if destino_idx < len(linha)
                 else None
             )
 
-            # Obtém o valor original da tarifa.
-            # A conversão numérica será feita posteriormente.
+            # Obtém o valor bruto da tarifa.
             valor_bruto = (
                 linha[valor_idx]
                 if valor_idx < len(linha)
                 else None
             )
 
-            # Ignora linhas que não tenham origem, destino ou valor.
-            #
-            # Isso evita importar:
-            # - Linhas vazias.
-            # - Rodapés do relatório.
-            # - Registros incompletos.
+            # Ignora registros sem origem, destino ou valor.
             if not origem or not destino or valor_bruto is None:
                 continue
 
-            # Incrementa o contador de linhas que serão analisadas.
-            total_linhas += 1
+            # Conta o registro que será validado.
+            linhas_analisadas += 1
 
-            # Tenta converter o valor da tarifa para número.
+            # Tenta converter o valor para número.
             try:
                 valor = converter_valor(valor_bruto)
 
-            # Se o valor for inválido, contabiliza e ignora a linha.
+            # Se o valor for inválido, conta e ignora o registro.
             except ValueError:
-                descartadas += 1
+                linhas_descartadas += 1
                 continue
 
-            # Cria uma chave única para identificar o trecho.
-            #
-            # casefold() evita tratar "Goiana" e "GOIANA"
-            # como origens diferentes.
-            #
-            # Exemplo:
-            # ("goiana", "recife")
+            # Cria uma chave sem diferenciar letras maiúsculas
+            # e minúsculas para identificar trechos repetidos.
             chave = (
                 origem.casefold(),
                 destino.casefold()
             )
 
-            # Armazena os dados no dicionário.
+            # Guarda somente os três campos solicitados.
             #
-            # Se a mesma combinação de origem e destino aparecer
-            # novamente, o registro anterior será substituído.
-            #
-            # ATENÇÃO:
-            # Isso mantém a última ocorrência encontrada na planilha,
-            # e não necessariamente a tarifa mais recente por data.
-            registros_por_trecho[chave] = {
+            # Se o trecho aparecer novamente, a última ocorrência
+            # substitui a anterior.
+            tarifas_por_trecho[chave] = {
                 "Seção de Origem": origem,
                 "Seção de Destino": destino,
                 "Valor": valor
             }
 
-    # Fecha o arquivo Excel após terminar a leitura.
+    # Fecha o arquivo Excel após a leitura.
     workbook.close()
 
-    # Verifica se alguma tarifa foi encontrada.
-    if not registros_por_trecho:
-
-        # Se o dicionário estiver vazio, informa que não encontrou dados.
+    # Se não identificou o número da linha, não deve misturar
+    # esse relatório com os demais.
+    if not numero_linha:
         raise ValueError(
-            "Nenhuma tarifa foi encontrada. Confira se o arquivo segue "
-            "o modelo de relatório exportado pelo sistema."
+            f"Não foi possível identificar o número da linha em "
+            f"{arquivo_excel.name}."
+        )
+
+    # Se não encontrou tarifas, informa que o relatório está vazio
+    # ou que seu formato não foi reconhecido.
+    if not tarifas_por_trecho:
+        raise ValueError(
+            f"Nenhuma tarifa encontrada em {arquivo_excel.name}."
         )
 
     # Transforma os valores do dicionário em uma lista.
-    #
-    # O JSON será gerado a partir dessa lista.
-    resultado = list(registros_por_trecho.values())
+    resultado = list(tarifas_por_trecho.values())
 
-    # Ordena as tarifas alfabeticamente.
-    #
-    # Primeiro pela origem e depois pelo destino.
+    # Ordena as tarifas por origem e depois por destino.
     resultado.sort(
         key=lambda item: (
             item["Seção de Origem"].casefold(),
@@ -332,105 +349,122 @@ def processar_planilha(arquivo):
         )
     )
 
-    # Retorna três informações para a função principal:
-    # 1. Lista final de tarifas.
-    # 2. Quantidade de linhas analisadas.
-    # 3. Quantidade de linhas descartadas por valor inválido.
-    return resultado, total_linhas, descartadas
+    # Retorna o número da linha, as tarifas e os contadores.
+    return (
+        numero_linha,
+        resultado,
+        linhas_analisadas,
+        linhas_descartadas
+    )
 
 
 # ============================================================
-# 5. FUNÇÃO PRINCIPAL DO PROGRAMA
+# 7. PROCESSAMENTO DE TODOS OS RELATÓRIOS
+# ============================================================
+
+def processar_todos_relatorios():
+    """Percorre os Excels da pasta Py e consolida tudo em um JSON."""
+
+    # Localiza todos os arquivos com extensão .xlsx na pasta Py.
+    arquivos_excel = sorted(PASTA_RELATORIOS.glob("*.xlsx"))
+
+    # Remove da lista arquivos temporários do Excel.
+    # Eles começam com "~$" e aparecem quando uma planilha está aberta.
+    arquivos_excel = [
+        arquivo
+        for arquivo in arquivos_excel
+        if not arquivo.name.startswith("~$")
+    ]
+
+    # Verifica se encontrou algum Excel.
+    if not arquivos_excel:
+        raise FileNotFoundError(
+            f"Nenhum arquivo .xlsx encontrado em {PASTA_RELATORIOS}"
+        )
+
+    # Dicionário principal:
+    # cada chave será o número da linha e cada valor será
+    # a lista de tarifas daquela linha.
+    tarifas_consolidadas = {}
+
+    # Contadores gerais de todos os relatórios.
+    total_analisado = 0
+    total_descartado = 0
+
+    # Percorre cada Excel encontrado na pasta.
+    for arquivo_excel in arquivos_excel:
+
+        # Exibe no terminal qual arquivo está sendo processado.
+        print(f"\nProcessando: {arquivo_excel.name}")
+
+        # Processa o relatório atual.
+        (
+            numero_linha,
+            tarifas,
+            analisadas,
+            descartadas
+        ) = processar_relatorio(arquivo_excel)
+
+        # Impede que dois arquivos da mesma linha sejam consolidados
+        # sem uma decisão explícita. Isso evita substituir tarifas
+        # silenciosamente caso existam relatórios duplicados.
+        if numero_linha in tarifas_consolidadas:
+            raise ValueError(
+                f"Há mais de um relatório para a linha {numero_linha}. "
+                f"Mantenha apenas um arquivo Excel dessa linha na pasta Py."
+            )
+
+        # Guarda as tarifas agrupadas pelo número da linha.
+        tarifas_consolidadas[numero_linha] = tarifas
+
+        # Atualiza os contadores gerais.
+        total_analisado += analisadas
+        total_descartado += descartadas
+
+        # Mostra quantas tarifas foram encontradas nesse relatório.
+        print(f"Linha identificada: {numero_linha}")
+        print(f"Tarifas encontradas: {len(tarifas)}")
+
+    # Retorna todos os dados consolidados e os totais.
+    return (
+        tarifas_consolidadas,
+        total_analisado,
+        total_descartado
+    )
+
+
+# ============================================================
+# 8. FUNÇÃO PRINCIPAL
 # ============================================================
 
 def main():
+    """Coordena o processamento e a geração do JSON."""
 
-    # Cria o interpretador dos argumentos recebidos pelo terminal.
-    parser = argparse.ArgumentParser(
-        description="Converte o relatório Excel de tarifas para JSON."
-    )
-
-    # Define o primeiro argumento obrigatório:
-    # o caminho do arquivo Excel.
-    #
-    # Exemplo:
-    # py planilhas.py Relatorio.xlsx
-    parser.add_argument(
-        "arquivo_excel",
-        help="Caminho do arquivo .xlsx ou .xlsm"
-    )
-
-    # Define o segundo argumento como opcional:
-    # o nome do arquivo JSON que será gerado.
-    parser.add_argument(
-        "arquivo_json",
-        nargs="?",
-        help="Nome/caminho do JSON de saída (padrão: tarifas.json)"
-    )
-
-    # Lê os argumentos digitados pelo usuário no terminal.
-    args = parser.parse_args()
-
-    # Transforma o nome do Excel em um objeto Path.
-    entrada = Path(args.arquivo_excel)
-
-    # Define o caminho do JSON.
-    #
-    # Se o usuário informar um segundo argumento, utiliza esse nome.
-    # Caso contrário, cria tarifas.json na mesma pasta do Excel.
-    saida = (
-        Path(args.arquivo_json)
-        if args.arquivo_json
-        else entrada.with_name("tarifas.json")
-    )
-
-    # Verifica se o arquivo Excel realmente existe.
-    if not entrada.exists():
-
-        # Exibe a mensagem de erro na saída de erros do terminal.
-        print(
-            f"ERRO: arquivo não encontrado: {entrada}",
-            file=sys.stderr
-        )
-
-        # Encerra o programa com código 1, indicando falha.
-        sys.exit(1)
-
-    # Inicia o tratamento dentro de um bloco de proteção.
-    # Assim, erros inesperados podem ser apresentados no terminal.
+    # Executa o processamento de todos os relatórios.
     try:
+        (
+            tarifas,
+            total_analisado,
+            total_descartado
+        ) = processar_todos_relatorios()
 
-        # Chama a função que lê e trata a planilha.
-        #
-        # Recebe:
-        # - tarifas: lista de registros tratados.
-        # - total: quantidade de linhas analisadas.
-        # - descartadas: quantidade de registros inválidos.
-        tarifas, total, descartadas = processar_planilha(entrada)
-
-        # Cria a pasta de destino, caso ela ainda não exista.
-        # parents=True permite criar pastas intermediárias.
+        # Cria a pasta dados caso ela ainda não exista.
+        # parents=True cria pastas intermediárias, se necessário.
         # exist_ok=True evita erro se a pasta já existir.
-        saida.parent.mkdir(
+        PASTA_DADOS.mkdir(
             parents=True,
             exist_ok=True
         )
 
-        # Abre o arquivo JSON para escrita.
-        # encoding="utf-8" preserva caracteres como ç e ã.
-        with saida.open(
+        # Abre o arquivo JSON para escrita em UTF-8.
+        with ARQUIVO_JSON.open(
             "w",
             encoding="utf-8"
         ) as arquivo:
 
-            # Converte a lista Python para o formato JSON.
-            #
-            # ensure_ascii=False:
-            # Preserva acentos e caracteres especiais.
-            #
-            # indent=2:
-            # Organiza o JSON com identação de dois espaços,
-            # facilitando a leitura humana.
+            # Converte o dicionário Python para JSON.
+            # ensure_ascii=False preserva acentos.
+            # indent=2 deixa o arquivo organizado e legível.
             json.dump(
                 tarifas,
                 arquivo,
@@ -438,46 +472,35 @@ def main():
                 indent=2
             )
 
-        # Exibe uma mensagem de sucesso.
-        print("Conversão concluída.")
+        # Exibe o resumo da execução.
+        print("\n====================================")
+        print("CONVERSÃO CONCLUÍDA")
+        print("====================================")
 
-        # Informa o arquivo Excel utilizado.
-        print(f"Arquivo de entrada: {entrada}")
+        # Informa quantos relatórios foram processados.
+        print(f"Relatórios processados: {len(tarifas)}")
 
-        # Informa onde o JSON foi salvo.
-        print(f"Arquivo JSON:       {saida}")
-
-        # Informa quantas tarifas únicas foram geradas.
-        print(f"Tarifas no JSON:    {len(tarifas)}")
-
-        # Informa quantas linhas chegaram à conversão.
-        print(f"Linhas analisadas:  {total}")
+        # Informa quantas linhas de dados foram analisadas.
+        print(f"Registros analisados: {total_analisado}")
 
         # Informa quantos registros foram descartados.
-        print(f"Linhas descartadas: {descartadas}")
+        print(f"Registros descartados: {total_descartado}")
 
-    # Captura qualquer exceção ocorrida durante o processamento.
+        # Informa onde o JSON foi salvo.
+        print(f"Arquivo gerado: {ARQUIVO_JSON}")
+
+    # Captura erros e apresenta uma mensagem clara.
     except Exception as erro:
+        print(f"\nERRO: {erro}", file=sys.stderr)
 
-        # Exibe a descrição do erro no terminal.
-        print(
-            f"ERRO: {erro}",
-            file=sys.stderr
-        )
-
-        # Encerra o programa indicando falha.
+        # Encerra o programa com código 1 para indicar falha.
         sys.exit(1)
 
 
 # ============================================================
-# 6. PONTO DE ENTRADA DO PROGRAMA
+# 9. INÍCIO DA EXECUÇÃO
 # ============================================================
 
-# Verifica se este arquivo Python está sendo executado diretamente.
-#
-# Se estiver sendo executado como script, chama main().
-#
-# Se for importado por outro arquivo Python,
-# main() não será executada automaticamente.
+# Executa main() somente quando este arquivo é chamado diretamente.
 if __name__ == "__main__":
     main()
