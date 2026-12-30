@@ -205,6 +205,40 @@ body {
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
 }
 
+/* ====== Título da Linha ====== */
+
+.titulo-linha {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 24px;
+    background: #0d4d92;
+    color: #ffffff;
+
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+    list-style: none;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.titulo-linha::-webkit-details-marker {
+    display: none;
+}
+
+.titulo-linha::after {
+    content: "+";
+    float: right;
+    font-size: 24px;
+}
+
+.linha-card[open] > .titulo-linha::after {
+    content: "−";
+}
 
 
 /* ================= TABELA ESPECIAL DE FERIADO ================= */
@@ -664,6 +698,7 @@ img {
 .tabela-horarios tbody tr:hover {
     background: #e8f5f8;
 }
+
 
 /* ================= CONTATO ================= */
 
