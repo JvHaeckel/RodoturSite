@@ -171,6 +171,110 @@ body {
     line-height: 1.6;
 }
 
+/* ================= Horários ================= */
+
+/* ====== Título ================= */
+.titulo-pagina {
+
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    margin: 25px auto 20px;
+    padding: 16px 20px;
+    color: #ffffff;
+    background: #0d4d92;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* CARDS DOS DIAS */
+
+.horario-card {
+    width: 100%;
+    max-width: 650px;
+    margin: 12px auto;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #d5dce5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* ================= TABELA ESPECIAL DE FERIADO ================= */
+
+.tabela-feriado-container {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.tabela-feriado {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.tabela-feriado th,
+.tabela-feriado td {
+    border: 1px solid #333;
+    padding: 6px 2px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tabela-feriado thead tr:nth-child(2) th {
+    background: #0d4d92;
+    color: #ffffff;
+    white-space: normal;
+    line-height: 1.3;
+    padding: 8px 2px;
+}
+
+.tabela-feriado thead tr:nth-child(3) th {
+    background: #ffbd00;
+    color: #111111;
+    font-size: 12px;
+}
+
+.tabela-feriado .titulo-feriado {
+    background: #ffbd00;
+    color: #111111;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 9px;
+}
+
+.tabela-feriado tbody tr:nth-child(even) {
+    background: #f0f4f8;
+}
+
+/* ================= FIM TABELA FERIADO ================= */
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .tabela-feriado th,
+    .tabela-feriado td {
+        padding: 5px 3px;
+        font-size: 11px;
+    }
+
+    .tabela-feriado .titulo-feriado {
+        font-size: 13px;
+    }
+}
+
+
+
 /* ================= RODOFÁCIL ================= */
 
 .rodofacil-conteudo {
@@ -745,33 +849,88 @@ img {
 /* ================= PONTOS DE VENDA ================= */
 
 .pontos-venda {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cards-pontos-venda {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cards-pontos-venda fieldset {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.cards-pontos-venda .card-topo img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.cards-pontos-venda .mapa {
+    width: 100%;
+    overflow: hidden;
+}
+
+.cards-pontos-venda .mapa iframe {
     display: block;
     width: 100%;
-    margin: 45px auto 30px;
+    height: 125px;
+    border: 0;
 }
+
+
+/* Responsividade jogar lá para baixo depois */
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .cards-pontos-venda {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= TÍTULO PONTOS DE VENDA ================= */
 
 .titulo-pontos-venda {
     width: fit-content;
-    min-width: 280px;
+    min-width: 320px;
     margin: 0 auto 30px;
-    padding: 14px 35px;
+    padding: 18px 40px;
     text-align: center;
 
-    background: rgba(0, 35, 65, 0.90);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: #0d4d92;
+    border: 2px solid #ffffff;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
 }
 
 .titulo-pontos-venda h2 {
-    margin: 0;
+    margin: 0 0 8px;
     padding: 0;
     color: #ffffff;
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 28px;
+    font-weight: 700;
     text-align: center;
 }
 
+.titulo-pontos-venda p {
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ================= FIM PONTOS DE VENDA ================= */
 
 /* ================= RODAPÉ ================= */
 
@@ -871,7 +1030,7 @@ img {
     text-decoration: underline;
 }
 
-/* ================= RESPONSIVO ================= */
+/* ================= RESPONSIVIDADE ================= */
 
 
 /* Tablet */
@@ -935,6 +1094,41 @@ img {
 
     .cards-home img {
         width: 55px;
+    }
+
+    /* ================= HORÁRIOS ================= */
+
+    .titulo-pagina {
+        width: 100%;
+        max-width: 650px;
+        box-sizing: border-box;
+        margin: 20px auto;
+        padding: 14px 12px;
+        font-size: 22px;
+    }
+
+    .horario-card {
+        width: 100%;
+        max-width: 650px;
+        box-sizing: border-box;
+        margin: 12px auto;
+    }
+
+    .summTitle {
+        padding: 13px;
+        font-size: 16px;
+    }
+
+    .tabela-horarios {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tabela-horarios th,
+    .tabela-horarios td {
+        padding: 9px 5px;
+        font-size: 14px;
+        overflow-wrap: break-word;
     }
 
     /* ================= LINHAS ================= */
@@ -1037,96 +1231,96 @@ img {
     /* ================= CELULARES ================= */
 }
 
-    @media (max-width:814px) {
+@media (max-width:814px) {
 
-        /* ================= HOME CELULAR ================= */
+    /* ================= HOME CELULAR ================= */
 
-        /*  Responsividade da imagem de backgound*/
+    /*  Responsividade da imagem de backgound*/
 
-       
 
-            body.home {
-                background:
-                    linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
-                    url("../img/Rodotur1987-400px.webp");
 
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                background-attachment: local;
-            }
+    body.home {
+        background:
+            linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+            url("../img/Rodotur1987-400px.webp");
 
-        .cards-home {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .cards-home fieldset {
-            padding: 15px;
-        }
-
-        .cards-home h2 {
-            font-size: 20px;
-        }
-
-        .cards-home p {
-            font-size: 14px;
-        }
-
-        /* ================= RODOFÁCIL ================= */
-
-        .rodofacil-conteudo {
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 25px;
-        }
-
-        .rodofacil-imagem {
-            width: 100%;
-        }
-
-        .rodofacil-imagem img {
-            width: 100%;
-            max-width: 320px;
-        }
-
-        .rodofacil-texto {
-            width: 100%;
-        }
-
-        .rodofacil-texto p {
-            text-align: justify;
-            font-size: 16px;
-        }
-
-        .cards-rodofacil {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .cards-rodofacil .card {
-            width: 100%;
-        }
-
-        /* ================= GERAL ================= */
-
-        fieldset {
-            padding: 20px;
-        }
-
-        .card-topo {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .card-topo img {
-            width: 55px;
-        }
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: local;
     }
+
+    .cards-home {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .cards-home fieldset {
+        padding: 15px;
+    }
+
+    .cards-home h2 {
+        font-size: 20px;
+    }
+
+    .cards-home p {
+        font-size: 14px;
+    }
+
+    /* ================= RODOFÁCIL ================= */
+
+    .rodofacil-conteudo {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .rodofacil-imagem {
+        width: 100%;
+    }
+
+    .rodofacil-imagem img {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .rodofacil-texto {
+        width: 100%;
+    }
+
+    .rodofacil-texto p {
+        text-align: justify;
+        font-size: 16px;
+    }
+
+    .cards-rodofacil {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .cards-rodofacil .card {
+        width: 100%;
+    }
+
+    /* ================= GERAL ================= */
+
+    fieldset {
+        padding: 20px;
+    }
+
+    .card-topo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .card-topo img {
+        width: 55px;
+    }
+}
 
 
 
@@ -1135,10 +1329,10 @@ img {
 
 @media (max-width:400px) {
 
-   
-   /*  Responsividade da imagem de backgound*/
-   
-       body.home {
+
+    /*  Responsividade da imagem de backgound*/
+
+    body.home {
         background:
             linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
             url("../img/Rodotur1987-300px.webp");
@@ -1149,8 +1343,8 @@ img {
         background-attachment: local;
     }
 
-   
-   
+
+
     /* ================= HEADER ================= */
 
     .cabecalho {
