@@ -1323,6 +1323,46 @@ img {
     }
 }
 
+/* ================= Responsividade criado apenas para FERIADOS - TELAS de 543 para baixo ================= */
+/* Ajustar depois criando responsividade organizada */
+
+@media (max-width: 543px) {
+
+    .tabela-feriado-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabela-feriado {
+        width: 760px;
+        min-width: 760px;
+        table-layout: fixed;
+    }
+
+    .tabela-feriado th,
+    .tabela-feriado td {
+        padding: 7px 5px;
+        font-size: 12px;
+    }
+
+    .tabela-feriado thead tr:nth-child(2) th {
+        font-size: 12px;
+        padding: 8px 3px;
+    }
+
+    .tabela-feriado thead tr:nth-child(3) th {
+        font-size: 12px;
+    }
+
+    .tabela-feriado .titulo-feriado {
+        font-size: 14px;
+    }
+
+}
+
 
 
 /* ================= CELULARES PEQUENOS ================= */
